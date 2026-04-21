@@ -111,7 +111,7 @@ export default function MiniPayBudget() {
   const [geminiKey, setGeminiKey] = useState("");
   const [showKeyInput, setShowKeyInput] = useState(false);
   const [keyDraft, setKeyDraft] = useState("");
-  const [editingGoalId, setEditingGoalId] = useState(null);
+  const [editingGoalId, setEditingGoalId] = useState<number | null>(null);
   const [newGoal, setNewGoal] = useState({ label: "", target: "", deadline: "", saved: "" });
   const [showNewGoalForm, setShowNewGoalForm] = useState(false);
 

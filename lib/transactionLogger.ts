@@ -1,22 +1,30 @@
-export async function GET_TRANSACTIONS(req: NextRequest) {
-  const address = req.nextUrl.searchParams.get("address");
-  const days = parseInt(req.nextUrl.searchParams.get("days") || "30");
-  if (!address) return NextResponse.json({ error: "Address required" }, { status: 400 });
- 
-  const logger = new TransactionLogger(address);
-  const summary = logger.getSummary(days);
-  const transactions = logger.getRange(Date.now() - days * 86400000);
- 
-  return NextResponse.json({ transactions, summary });
-}
- 
-export async function POST_TRANSACTION(req: NextRequest) {
-  const { address, amount, category, label } = await req.json();
-  if (!address || !amount || !category || !label) {
-    return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+export class TransactionLogger {
+  address: string;
+
+  constructor(address: string) {
+    this.address = address;
   }
- 
-  const logger = new TransactionLogger(address);
-  const txn = logger.logManual(parseFloat(amount), category, label);
-  return NextResponse.json({ transaction: txn });
+
+  getSummary(days: number) {
+    // TODO: implement
+    return {
+      total: 0,
+      count: 0,
+    };
+  }
+
+  getRange(from: number) {
+    // TODO: implement
+    return [];
+  }
+
+  logManual(amount: number, category: string, label: string) {
+    return {
+      id: Date.now(),
+      amount,
+      category,
+      label,
+      address: this.address,
+    };
+  }
 }
